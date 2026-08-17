@@ -1,0 +1,28 @@
+@media(max-width: 1400px) {
+    .specials {
+        & .content {
+            grid-template-columns: 1fr;
+            border-bottom: none;
+
+            &__info {
+                gap: 32px;
+
+                &-contacts {
+                    max-width: 100%;
+                }
+            }
+        }
+    }
+}
+
+@media(max-width: 576px) {
+    .specials {
+        & .content {
+            border: none;
+
+            padding-left: 0;
+            padding-right: 0;
+        }
+    }
+}
+

@@ -1,0 +1,390 @@
+@use '/resources/scss/common/variables';
+
+.hero {
+    position: relative;
+
+    height: clamp(50rem, 47.115rem + 12.82vw, 62.5rem);
+
+
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    &::after {
+        content: '';
+
+        position: absolute;
+
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+
+        display: block;
+
+        background-color: rgba(21, 22, 21, 0.12);
+    }
+
+    &__wrapper {
+        width: 100%;
+        height: 100%;
+    }
+
+    & .content {
+        display: flex;
+        flex-direction: column;
+
+        width: 100%;
+        height: 100%;
+
+        position: relative;
+
+        border-right: 1px solid rgba(233, 238, 235, 0.60);
+        border-left: 1px solid rgba(233, 238, 235, 0.60);
+
+        padding-top: clamp(6.25rem, 4.808rem + 6.41vw, 12.5rem);
+
+        z-index: 10;
+
+        &__heading {
+            padding-left: 20px;
+            padding-bottom: 32px;
+
+            border-bottom: 1px solid rgba(233, 238, 235, 0.60);
+
+            & h1 {
+                max-width: clamp(20rem, 12.933rem + 31.41vw, 50.625rem);
+                width: 100%;
+
+                color: #F1F6F5;
+                font-family: variables.$Manrope;
+                font-size: clamp(2rem, 1.135rem + 3.85vw, 5.75rem);
+                font-style: normal;
+                font-weight: 600;
+                line-height: 110%;
+
+                margin: 0;
+            }
+        }
+
+        &__body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+
+            gap: 20px;
+
+            & .info {
+                display: flex;
+                justify-content: space-between;
+                padding: 32px 20px 0;
+
+                &__recreation {
+                    display: flex;
+                    flex-direction: column;
+                    gap: clamp(1rem, 0.827rem + 0.77vw, 1.75rem);
+
+                    max-width: 375px;
+                    width: 100%;
+
+
+                    & p {
+                        color: #F1F6F5;
+                        font-family: variables.$Manrope;
+                        font-size: clamp(1rem, 0.971rem + 0.13vw, 1.125rem);
+                        font-style: normal;
+                        font-weight: 600;
+                        line-height: 24px;
+                        letter-spacing: -0.36px;
+
+                        margin: 0;
+                    }
+
+                    & a {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+
+                        color: #FAFAFA;
+                        font-family: variables.$Manrope;
+                        font-size: 16px;
+                        font-style: normal;
+                        font-weight: 600;
+                        line-height: 100%;
+                        letter-spacing: -0.32px;
+                        text-transform: uppercase;
+
+                        border-bottom: 1px solid rgba(233, 238, 235, 0.60);
+
+                        padding-bottom: 10px;
+
+                        transition: color variables.$time ease, border variables.$time ease;
+
+                        &:hover {
+                            color: #D7E1DD;
+                            border-bottom: 1px solid #D7E1DD;
+
+                        }
+                    }
+                }
+
+                &__advantages {
+                    display: grid;
+                    grid-template-columns: 375px 243px;
+                    gap: 20px;
+
+                    & .item {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 28px;
+
+                        padding: 16px;
+
+                        border-radius: 8px;
+                        background: linear-gradient(106deg, rgba(255, 255, 255, 0.20) 39.14%, rgba(255, 255, 255, 0.00) 93.74%);
+
+                        & .image {
+                            width: 28px;
+                            height: 28px;
+
+                            flex-shrink: 0;
+
+                            & img {
+                                width: 100%;
+                                height: 100%;
+
+                                display: block;
+
+                                object-fit: cover;
+                            }
+                        }
+
+                        & p {
+                            color: #F1F6F5;
+                            font-family: variables.$Manrope;
+                            font-size: 18px;
+                            font-style: normal;
+                            font-weight: 500;
+                            line-height: 20px;
+                            letter-spacing: -0.72px;
+
+                            margin: 0;
+                        }
+                    }
+                }
+            }
+
+            & .widget {
+                padding: 0 20px clamp(1.25rem, 0.962rem + 1.28vw, 2.5rem);
+
+                & .tv-search-form {
+
+                    & .TVInterfaceWrapper, .TVFormBody {
+                        border-radius: 8px !important;
+                        border: 1px solid rgba(233, 238, 235, 0.60) !important;
+                        background: rgba(255, 255, 255, 0.10) !important;
+                        backdrop-filter: blur(30px) !important;
+                    }
+
+                    & .TVMainForm, .TVMobileForm {
+
+                        background-color: transparent !important;
+
+                        & .TVMainFilter {
+                            border-radius: 8px !important;
+                            background-color: transparent !important;
+
+                            & .TVDepartureFilter, .TVCountryFilter, .TVFlyDatesFilter, .TVNightsFilter {
+                                border-right: 2px solid rgba(233, 238, 235, 0.20) !important;
+
+                            }
+
+                            & .TVMainSelect {
+                                background-color: rgba(156, 163, 159, 0.20) !important;
+                                height: 76px !important;
+
+                                & .TVMainSelectPlaceholder {
+                                    display: flex !important;
+                                    align-items: center !important;
+                                    gap: 4px !important;
+
+                                    color: rgba(233, 238, 235, 0.60) !important;
+                                    font-family: variables.$Manrope !important;
+                                    font-size: 14px !important;
+                                    font-style: normal !important;
+                                    font-weight: 500 !important;
+                                    line-height: normal !important;
+                                    letter-spacing: -0.56px !important;
+                                    text-transform: uppercase !important;
+                                }
+
+                                & .TVMainSelectContent {
+                                    color: #FAFAFA !important;
+                                    font-family: variables.$Manrope !important;
+                                    font-size: 20px !important;
+                                    font-style: normal !important;
+                                    font-weight: 500 !important;
+                                    line-height: 110% !important;
+                                    letter-spacing: -0.4px !important;
+                                }
+
+                            }
+
+                            & .TVHotelSearchFilter {
+                                & .TVHotelsSearch {
+                                    height: 100%;
+                                    background-color: rgba(156, 163, 159, 0.2) !important;
+
+                                    & .TVHotelsSearchPlaceholder {
+                                        color: rgba(233, 238, 235, 0.60) !important;
+                                        font-family: variables.$Manrope !important;
+                                        font-size: 14px !important;
+                                        font-style: normal !important;
+                                        font-weight: 500 !important;
+                                        line-height: normal !important;
+                                        letter-spacing: -0.56px !important;
+                                        text-transform: uppercase !important;
+                                    }
+
+                                    & .TVHotelsSearchContent {
+                                        & .TVInput {
+                                            & input {
+                                                color: #FAFAFA !important;
+                                                font-family: variables.$Manrope !important;
+                                                font-size: 20px !important;
+                                                font-style: normal !important;
+                                                font-weight: 500 !important;
+                                                line-height: 120% !important;
+                                                letter-spacing: -0.4px !important;
+
+                                                &::placeholder {
+                                                    color: #FAFAFA !important;
+                                                    font-family: variables.$Manrope !important;
+                                                    font-size: 20px !important;
+                                                    font-style: normal !important;
+                                                    font-weight: 500 !important;
+                                                    line-height: 120% !important;
+                                                    letter-spacing: -0.4px !important;
+                                                }
+
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+
+                        }
+                    }
+
+                    & .TVFilterForm {
+                        background-color: rgba(156, 163, 159, 0.20) !important;
+
+                        & .TVDetailsFilter, .TVStarsFilter, .TVMealFilter, .TVHotelRatingFilter, .TVAdvancedFilters {
+                            border: none !important;
+
+                        }
+
+                        & .TVStarsFilter {
+                            & .TVStarsSelect {
+                                background: rgba(255, 255, 255, 0.12) !important;
+
+                                & .TVStarsSelectTitle {
+                                    color: #FAFAFA !important;
+                                    font-family: variables.$Manrope !important;
+                                    font-size: 16px !important;
+                                    font-style: normal !important;
+                                    font-weight: 500 !important;
+                                    line-height: 22px !important;
+                                    letter-spacing: -0.32px !important;
+
+                                }
+
+                                & .TVStarsSelectItem.TVActive {
+                                    &::before {
+                                        color: #47D7AC !important;
+                                    }
+                                }
+                            }
+
+                        }
+
+
+                        & .TVAddSelect {
+                            background: rgba(255, 255, 255, 0.12) !important;
+
+                            & .TVAddSelectPlaceholder {
+                                color: #FAFAFA !important;
+                                font-family: variables.$Manrope !important;
+                                font-size: 16px !important;
+                                font-style: normal !important;
+                                font-weight: 500 !important;
+                                line-height: 22px !important;
+                                letter-spacing: -0.32px !important;
+                            }
+                        }
+                    }
+
+                    & .TVMobileForm {
+                        & .TVFormBody {
+                            & .TVSearchFormMode {
+                                & .TVToggleSwitchWrapper {
+                                    & .TVToggleSwitchSelection {
+                                        background: rgba(255, 255, 255, 0.12) !important;
+                                    }
+
+                                    & .TVToggleSwitchItems {
+                                        & .TVToggleSwitchItem.TVActive {
+                                            color: #FAFAFA !important;
+                                            font-family: variables.$Manrope !important;
+                                            font-size: 16px !important;
+                                            font-style: normal !important;
+                                            font-weight: 500 !important;
+                                            line-height: 22px !important;
+                                            letter-spacing: -0.32px !important;
+
+                                        }
+                                    }
+                                }
+                            }
+
+                            & .TVTopFormBlock {
+                                & .TVDepartureSelect {
+                                    color: #FAFAFA !important;
+                                    font-family: variables.$Manrope !important;
+                                    font-size: 16px !important;
+                                    font-style: normal !important;
+                                    font-weight: 500 !important;
+                                    line-height: 24px !important;
+                                    letter-spacing: -0.32px !important;
+                                }
+                            }
+
+                            & .TVMobileFormMainFilter {
+                                background-color: rgba(255, 255, 255, 0.12);
+
+                                & .TVMainSelectPlaceholder {
+                                    & svg {
+                                        fill: #FAFAFA !important;
+                                    }
+                                }
+
+                                & .TVMainSelectContent {
+                                    color: #FAFAFA !important;
+                                    font-family: variables.$Manrope !important;
+                                    font-size: 16px !important;
+                                    font-style: normal !important;
+                                    font-weight: 500 !important;
+                                    line-height: 110% !important;
+                                    letter-spacing: -0.32px !important;
+                                }
+
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

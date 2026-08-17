@@ -1,0 +1,139 @@
+@media(max-width: 1400px) {
+    .footer {
+        & .content {
+            border: none;
+
+            & .top {
+                &__content {
+                    &-heading {
+                        flex-direction: column-reverse;
+                        align-items: start;
+                        gap: 24px;
+                    }
+
+                    &-wrapper {
+                        grid-template-columns: 1fr;
+
+
+                        & .form {
+                            border-right: none;
+                        }
+                    }
+                }
+            }
+
+            & .middle {
+                &__right {
+                    &-wrapper {
+                        gap: 24px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media(max-width: 1024px) {
+    .footer {
+        & .content {
+
+            & .top {
+                &__content {
+                    &-heading {
+                        flex-direction: row;
+
+                        & .title {
+                            max-width: 580px;
+                        }
+                    }
+                }
+            }
+
+
+        }
+    }
+}
+
+
+@media(max-width: 992px) {
+    .footer {
+        & .content {
+            border: none;
+
+            & .middle {
+                flex-direction: column;
+                padding: 0;
+
+                &__left {
+                    max-width: 100%;
+                    padding: 0 20px;
+                }
+
+                &__right {
+                    max-width: 100%;
+                    justify-content: space-between;
+                    padding: 0 20px;
+
+                    &-wrapper {
+                        & .to__top {
+                            display: none;
+                        }
+                    }
+                }
+            }
+        }
+
+
+    }
+}
+
+
+@media(max-width: 576px) {
+    .footer {
+        &__wrapper {
+            &.container {
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+
+        & .content {
+            border: none;
+
+            & .top {
+                &__content {
+                    &-heading {
+                        flex-direction: column-reverse;
+
+                        & .title {
+                            letter-spacing: -1.68px;
+
+                        }
+                    }
+                }
+            }
+
+
+            & .middle {
+                &__right {
+                    flex-direction: column;
+                    gap: 40px;
+                }
+            }
+
+            & .bottom {
+                flex-direction: column;
+                align-items: start;
+                justify-content: center;
+
+                &__copy {
+                    padding: 0 20px;
+                }
+
+                & .site {
+                    padding: 0 20px;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,577 @@
+@use '/resources/scss/common/variables';
+
+
+.footer {
+    position: relative;
+
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+    &::after {
+        content: '';
+
+        position: absolute;
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+
+        display: block;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.00) 0%, rgba(0, 0, 0, 0.20) 100%), rgba(20, 24, 23, 0.28);
+
+    }
+
+
+    & .content {
+        position: relative;
+
+        display: flex;
+        flex-direction: column;
+        gap: clamp(2.5rem, 1.923rem + 2.56vw, 5rem);
+
+        border-right: 1px solid rgba(233, 238, 235, 0.60);
+        border-left: 1px solid rgba(233, 238, 235, 0.60);
+
+        padding-top: clamp(3.75rem, 3.462rem + 1.28vw, 5rem);
+
+        z-index: 1;
+
+        & .top {
+            border-radius: 20px;
+            border: 1px solid rgba(233, 238, 235, 0.60);
+            background-color: rgba(255, 255, 255, 0.20);
+
+            backdrop-filter: blur(20px);
+
+            margin: 0 clamp(0rem, -0.288rem + 1.28vw, 1.25rem);
+
+            &__content {
+                &-heading {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+
+                    padding: clamp(2.5rem, 2.385rem + 0.51vw, 3rem) clamp(1.25rem, 0.846rem + 1.79vw, 3rem);
+
+                    & .title {
+                        max-width: 690px;
+                        width: 100%;
+
+                        color: #FAFAFA;
+                        font-family: variables.$Manrope;
+                        font-size: clamp(1.75rem, 1.288rem + 2.05vw, 3.75rem);
+                        font-style: normal;
+                        font-weight: 600;
+                        line-height: 100%;
+                        letter-spacing: -3.6px;
+
+                        margin: 0;
+                    }
+
+                    & .tooltip {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+
+                        color: #FAFAFA;
+                        font-family: variables.$Manrope;
+                        font-size: clamp(0.875rem, 0.846rem + 0.13vw, 1rem);
+                        font-style: normal;
+                        font-weight: 600;
+                        line-height: 100%;
+                        letter-spacing: -0.32px;
+                        text-transform: uppercase;
+
+                        padding: 10px 20px;
+
+                        border-radius: 100px;
+                        background-color: rgba(255, 255, 255, 0.20);
+
+                        white-space: nowrap;
+                    }
+                }
+
+                &-wrapper {
+                    display: grid;
+                    grid-template-columns: repeat(2, 1fr);
+                    border-top: 1px solid rgba(233, 238, 235, 0.60);
+
+                    & .form {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 40px;
+
+                        padding: 48px clamp(1.25rem, 0.846rem + 1.79vw, 3rem) clamp(1.5rem, 1.154rem + 1.54vw, 3rem) clamp(1.25rem, 0.846rem + 1.79vw, 3rem);
+
+                        border-right: 1px solid rgba(233, 238, 235, 0.60);
+
+                        &__top {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 20px;
+
+                            &-title {
+                                color: #FAFAFA;
+                                text-align: center;
+                                font-family: variables.$Manrope;
+                                font-size: clamp(1.25rem, 1.192rem + 0.26vw, 1.5rem);
+                                font-style: normal;
+                                font-weight: 500;
+                                line-height: 28px;
+                                letter-spacing: -0.48px;
+
+                                margin: 0;
+
+                            }
+
+                            &-fields {
+                                display: flex;
+                                flex-direction: column;
+                                gap: 12px;
+
+                                & .form-mb {
+
+                                    border-bottom: 1px solid rgba(233, 238, 235, 0.60);
+                                    margin: 0;
+
+                                    & input {
+
+                                        color: #FAFAFA;
+                                        font-family: variables.$Manrope;
+                                        font-size: 16px;
+                                        font-style: normal;
+                                        font-weight: 500;
+                                        line-height: 140%;
+                                        letter-spacing: -0.64px;
+
+                                        padding: 20px;
+
+                                        background: none;
+                                        outline: none;
+                                        border: none;
+
+                                        &::placeholder {
+                                            color: #FAFAFA;
+                                            font-family: variables.$Manrope;
+                                            font-size: 16px;
+                                            font-style: normal;
+                                            font-weight: 500;
+                                            line-height: 140%;
+                                            letter-spacing: -0.64px;
+                                        }
+
+
+                                    }
+
+                                    & textarea {
+
+                                        height: 83px;
+
+                                        color: #FAFAFA;
+                                        font-family: variables.$Manrope;
+                                        font-size: 16px;
+                                        font-style: normal;
+                                        font-weight: 500;
+                                        line-height: 140%;
+                                        letter-spacing: -0.64px;
+
+                                        padding: 20px;
+
+                                        background: none;
+                                        outline: none;
+                                        border: none;
+                                        resize: none;
+
+                                        &::placeholder {
+                                            color: #FAFAFA;
+                                            font-family: variables.$Manrope;
+                                            font-size: 16px;
+                                            font-style: normal;
+                                            font-weight: 500;
+                                            line-height: 140%;
+                                            letter-spacing: -0.64px;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        &__bottom {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 16px;
+
+                            & .licenses {
+                                display: flex;
+                                align-items: center;
+                                gap: 8px;
+
+                                & input {
+                                    -webkit-appearance: none;
+                                    appearance: none;
+
+                                    flex-shrink: 0;
+                                    align-self: start;
+
+                                    width: 24px;
+                                    height: 24px;
+
+                                    border-radius: 10px;
+
+                                    background-color: #D7E1DD;
+
+                                    &:checked {
+                                        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='10' viewBox='0 0 13 10' fill='none'%3E%3Cpath d='M1 4.2L5 9L12 1' stroke='%230F724E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+                                        background-position: center;
+                                        background-repeat: no-repeat;
+                                    }
+
+
+                                }
+
+                                & label {
+                                    color: #D7E1DD;
+                                    font-family: variables.$Manrope;
+                                    font-size: 16px;
+                                    font-style: normal;
+                                    font-weight: 400;
+                                    line-height: 140%;
+                                    letter-spacing: -0.32px;
+
+                                    margin: 0;
+
+                                    & a {
+                                        color: #47D7AC;
+                                        font-family: variables.$Manrope;
+                                        font-size: 16px;
+                                        font-style: normal;
+                                        font-weight: 400;
+                                        line-height: 140%;
+                                        letter-spacing: -0.32px;
+                                        text-decoration-line: underline;
+                                        text-decoration-style: solid;
+                                        text-decoration-skip-ink: auto;
+                                        text-decoration-thickness: auto;
+                                        text-underline-offset: auto;
+                                        text-underline-position: from-font;
+                                    }
+                                }
+                            }
+
+                            & .submit {
+
+                                width: 100%;
+                                height: 53px;
+
+                                text-align: center;
+                                color: #FAFAFA;
+                                font-family: variables.$Manrope;
+                                font-size: 18px;
+                                font-style: normal;
+                                font-weight: 600;
+                                line-height: 100%;
+                                letter-spacing: -0.36px;
+
+                                border-radius: 8px;
+                                background-color: #009B77;
+
+                                transition: opacity variables.$time ease, background-color variables.$time ease;
+
+                                &:disabled {
+                                    opacity: .5;
+                                    cursor: not-allowed;
+                                }
+
+                                &:not(:disabled):hover {
+                                    background-color: #0F724E;
+                                }
+
+                            }
+                        }
+                    }
+
+                    & .contacts {
+                        display: flex;
+                        flex-direction: column;
+                        gap: clamp(1.5rem, 0.115rem + 6.15vw, 7.5rem);
+
+                        padding: clamp(1.5rem, 1.154rem + 1.54vw, 3rem) clamp(1.25rem, 0.846rem + 1.79vw, 3rem);
+
+                        &__heading {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 12px;
+
+                            & h3 {
+                                color: #FAFAFA;
+                                text-align: center;
+                                font-family: variables.$Manrope;
+                                font-size: clamp(1.25rem, 1.192rem + 0.26vw, 1.5rem);
+                                font-style: normal;
+                                font-weight: 500;
+                                line-height: 28px;
+                                letter-spacing: -0.48px;
+
+                                margin: 0;
+                            }
+
+                            & p {
+                                color: #FAFAFA;
+                                text-align: center;
+                                font-family: variables.$Manrope;
+                                font-size: 16px;
+                                font-style: normal;
+                                font-weight: 500;
+                                line-height: 140%;
+                                letter-spacing: -0.64px;
+
+                                margin: 0;
+                            }
+                        }
+
+                        &__info {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 20px;
+
+                            &-phone {
+                                color: #FAFAFA;
+                                font-family: variables.$Manrope;
+                                font-size: clamp(1.75rem, 1rem + 3.33vw, 5rem);
+                                font-style: normal;
+                                font-weight: 600;
+                            }
+
+                            &-socials {
+                                display: flex;
+                                align-items: center;
+                                gap: 8px;
+
+                                & a {
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+
+                                    width: 72px;
+                                    height: 72px;
+
+                                    border-radius: 8px;
+                                    background-color: rgba(255, 255, 255, 0.20);
+                                }
+                            }
+                        }
+                    }
+
+                    & .completed {
+                        color: #FAFAFA;
+                        text-align: center;
+                        font-family: variables.$Manrope;
+                        font-size: 24px;
+                        font-style: normal;
+                        font-weight: 500;
+                        line-height: 28px;
+                        letter-spacing: -0.48px;
+
+                        margin: 0;
+
+                        border-right: 1px solid rgba(233, 238, 235, 0.60);
+
+                    }
+                }
+
+
+            }
+        }
+
+        & .middle {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+
+            padding: 0 20px;
+
+            &__left {
+                max-width: 780px;
+                width: 100%;
+
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+
+                &-link {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+
+                    & .text {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 4px;
+
+                        &__title {
+                            color: #F1F6F5;
+                            font-family: variables.$Manrope;
+                            font-size: 18px;
+                            font-style: normal;
+                            font-weight: 500;
+                            line-height: 20px;
+                            letter-spacing: -0.36px;
+                        }
+
+                        &__caption {
+                            color: rgba(233, 238, 235, 0.60);
+                            font-family: variables.$Manrope;
+                            font-size: 14px;
+                            font-style: normal;
+                            font-weight: 500;
+                            line-height: 14px;
+                            letter-spacing: -0.28px;
+                        }
+                    }
+                }
+
+                & .footer__logo {
+                    display: block;
+                    width: 100%;
+                    height: auto;
+
+                    & img {
+                        width: 100%;
+                        height: 100%;
+
+                        display: block;
+
+                        object-fit: cover;
+                    }
+                }
+            }
+
+            &__right {
+                max-width: 638px;
+                width: 100%;
+                justify-content: space-between;
+                display: flex;
+                gap: 20px;
+
+                &-nav {
+                    display: flex;
+                    flex-direction: column;
+                    gap: clamp(1.25rem, 1.077rem + 0.77vw, 2rem);
+
+                    & .title {
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+
+                        color: #F1F6F5;
+                        font-family: variables.$Manrope;
+                        font-size: 16px;
+                        font-style: normal;
+                        font-weight: 500;
+                        line-height: 16px;
+                        letter-spacing: 0.64px;
+                        text-transform: uppercase;
+
+                        margin: 0;
+                    }
+
+                    & .list {
+                        display: flex;
+                        flex-direction: column;
+                        gap: clamp(0.5rem, 0.385rem + 0.51vw, 1rem);
+
+                        margin: 0;
+
+                        & li {
+                            margin: 0;
+
+                            & a {
+                                color: #FAFAFA;
+                                font-family: variables.$Manrope;
+                                font-size: 18px;
+                                font-style: normal;
+                                font-weight: 500;
+                                line-height: 20px;
+                                letter-spacing: -0.36px;
+                            }
+                        }
+                    }
+                }
+
+                &-wrapper {
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+
+                    & .to__top {
+                        display: flex;
+                        align-self: end;
+
+                        width: 80px;
+                        height: 80px;
+
+                        border-radius: 20px;
+
+                        overflow: hidden;
+
+                        & img {
+                            width: 100%;
+                            height: 100%;
+
+                            display: block;
+
+                            object-fit: cover;
+                        }
+                    }
+                }
+
+            }
+        }
+
+        & .bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+
+            padding: 20px;
+
+            border-top: 1px solid rgba(233, 238, 235, 0.60);
+
+            &__copy {
+                color: #E2E5E4;
+                font-family: variables.$Manrope;
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 120%;
+                letter-spacing: -0.32px;
+            }
+
+            & .site {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                &__link {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 4px;
+
+                    & a {
+                        color: #E2E5E4;
+                        font-family: variables.$Manrope;
+                        font-size: 14px;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: normal;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,470 @@
+@use '/resources/scss/common/variables';
+
+
+.recreation {
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(2rem, 1.885rem + 0.51vw, 2.5rem);
+
+        border-right: 1px solid #E2E5E4;
+        border-left: 1px solid #E2E5E4;
+
+        &-heading {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(1.5rem, 1.269rem + 1.03vw, 2.5rem);
+
+            border-bottom: 1px solid rgba(233, 238, 235, 0.60);
+
+            padding: variables.$SectionMainGap 20px clamp(1rem, 0.654rem + 1.54vw, 2.5rem);
+
+            & .link {
+                display: flex;
+                align-items: center;
+                align-self: start;
+                justify-content: center;
+                gap: 12px;
+
+                color: #92ADA4;
+
+                font-family: variables.$Manrope;
+                font-size: clamp(0.875rem, 0.846rem + 0.13vw, 1rem);
+                font-style: normal;
+                font-weight: 600;
+                line-height: 100%;
+                letter-spacing: -0.32px;
+                text-transform: uppercase;
+
+                padding: 10px 20px;
+
+                border-radius: 100px;
+                background-color: #E8F1EE;
+
+                transition: color variables.$time ease;
+
+                & svg {
+                    stroke: #92ADA4;
+                    transition: stroke variables.$time ease;
+                }
+
+                &:hover {
+                    color: #0F724E;
+
+                    & svg {
+                        stroke: #0F724E;
+                    }
+                }
+            }
+
+            & .heading__wrapper {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 20px;
+
+                & h2 {
+                    max-width: 902px;
+                    width: 100%;
+
+                    color: #494F4D;
+                    font-family: variables.$Manrope;
+                    font-size: clamp(1.75rem, 1.519rem + 1.03vw, 2.75rem);
+                    font-style: normal;
+                    font-weight: 600;
+                    line-height: 110%;
+                    letter-spacing: -1.76px;
+
+                    margin: 0;
+                }
+
+                & p {
+                    max-width: 638px;
+                    width: 100%;
+
+                    color: #7A817F;
+                    font-family: variables.$Manrope;
+                    font-size: clamp(1rem, 0.971rem + 0.13vw, 1.125rem);
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: 135%;
+                    letter-spacing: -0.72px;
+
+                    margin: 0;
+                }
+            }
+        }
+
+        & .recreation__slider {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+
+            padding: 0 20px variables.$SectionMainGap;
+
+            &-control {
+                display: flex;
+                align-items: center;
+                align-self: end;
+                gap: 12px;
+
+                & button {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+
+                    width: 48px;
+                    height: 48px;
+
+                    border-radius: 8px;
+                    background-color: #E8F1EE;
+
+                    transition: opacity variables.$time ease;
+
+                    &:hover {
+                        opacity: .5;
+                    }
+
+                    & svg {
+                        stroke: #0F724E;
+                    }
+
+                    &.swiper-button-disabled {
+                        opacity: .4;
+                    }
+                }
+            }
+
+            &-wrapper {
+                & .swiper {
+                    height: clamp(23.75rem, 21.154rem + 11.54vw, 35rem);
+
+                    & .swiper-wrapper {
+
+                        & .swiper-slide {
+                            height: 100%;
+                            border-radius: 12px;
+
+                            overflow: hidden;
+
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+}
+
+// Карточка услуги article
+
+.recreation__item {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 12px;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    &-overlay {
+        position: absolute;
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+
+        display: block;
+
+        z-index: 1;
+    }
+
+    &-image {
+        position: absolute;
+
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+
+        & img {
+            width: 100%;
+            height: 100%;
+
+            display: block;
+
+            object-fit: cover;
+        }
+    }
+
+    &-info {
+        position: relative;
+
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+
+        min-height: 104px;
+
+        padding: 24px;
+
+        border-radius: 8px;
+
+        background-color: rgba(255, 255, 255, 0.20);
+
+        backdrop-filter: blur(6px);
+
+        z-index: 1;
+
+        transition: gap variables.$time ease;
+
+        & .title {
+            color: #FAFAFA;
+            font-family: variables.$Manrope;
+            font-size: clamp(1.25rem, 1.192rem + 0.26vw, 1.5rem);
+            font-style: normal;
+            font-weight: 600;
+            line-height: 28px;
+            letter-spacing: -0.48px;
+
+            margin: 0;
+        }
+
+        & .body {
+            display: grid;
+            grid-template-rows: 0fr;
+
+            opacity: 0;
+            transform: translateY(16px);
+
+            transition: grid-template-rows .5s cubic-bezier(.22, .61, .36, 1),
+            opacity .35s cubic-bezier(.22, .61, .36, 1),
+            transform .45s cubic-bezier(.22, .61, .36, 1);
+
+            & p {
+                color: #F1F6F5;
+                font-family: variables.$Manrope;
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 500;
+                line-height: 140%;
+                letter-spacing: -0.64px;
+
+                margin: 0;
+
+
+            }
+
+            & a {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+
+                color: #FAFAFA;
+                font-family: variables.$Manrope;
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 600;
+                line-height: 100%;
+                letter-spacing: -0.32px;
+                text-transform: uppercase;
+
+                border-bottom: 1px solid rgba(233, 238, 235, 0.60);
+
+                padding-bottom: 10px;
+
+
+            }
+        }
+
+        & .inner {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+
+            overflow: hidden;
+
+            transition: gap variables.$time ease;
+
+            padding-bottom: 2px;
+        }
+
+    }
+
+    &-icon {
+        position: absolute;
+
+        top: 12px;
+        right: 12px;
+
+        transition: transform .5s ease;
+    }
+
+    @media(hover: hover) {
+        &:hover .recreation__item-info {
+            gap: 20px;
+
+            & .body {
+                grid-template-rows: 1fr;
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            & .inner {
+                gap: 12px;
+            }
+        }
+
+        &:hover .recreation__item-icon {
+            transform: rotate(-90deg);
+        }
+
+    }
+
+    &::after {
+        content: '';
+
+        position: absolute;
+
+        inset: 0;
+
+        display: block;
+
+        width: 100%;
+        height: 100%;
+
+        background-color: rgba(20, 24, 23, 0.20);
+    }
+}
+
+
+//Стили самой странциы - бывшие новости
+
+
+.recreation__list {
+
+    & .content {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1.5rem, 1.269rem + 1.03vw, 2.5rem);
+
+        padding: variables.$SectionMainGap 20px variables.$SectionSecondGap 20px;
+
+        border-right: 1px solid #E2E5E4;
+        border-left: 1px solid #E2E5E4;
+
+        &__list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: clamp(23.75rem, 21.154rem + 11.54vw, 35rem);
+            gap: 20px;
+
+        }
+    }
+}
+
+
+// Стили карточк - бывшие новости
+
+.recreation__show {
+    border-top: 1px solid #E2E5E4;
+
+    & .content {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1.5rem, 1.269rem + 1.03vw, 2.5rem);
+
+        padding: variables.$SectionMainGap 20px clamp(1.25rem, -0.481rem + 7.69vw, 8.75rem) 20px;
+
+        border-left: 1px solid #E2E5E4;
+        border-right: 1px solid #E2E5E4;
+
+        &__info {
+            display: flex;
+            justify-content: space-between;
+
+            & .text {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+
+                max-width: 770px;
+                width: 100%;
+
+                & h2 {
+                    color: #494F4D;
+                    font-family: variables.$Manrope;
+                    font-size: clamp(1.75rem, 1.519rem + 1.03vw, 2.75rem);
+                    font-style: normal;
+                    font-weight: 600;
+                    line-height: 100%;
+                    letter-spacing: -1.76px;
+
+                    margin: 0;
+                }
+
+                & .description {
+
+                    & .caption {
+                        & p {
+                            color: #7A817F;
+                            font-family: variables.$Manrope;
+                            font-size: 16px;
+                            font-style: normal;
+                            font-weight: 400;
+                            line-height: 140%;
+                            letter-spacing: -0.32px;
+
+                            &:last-child {
+                                margin: 0;
+                            }
+                        }
+                    }
+
+                    & .more {
+                        display: none;
+                        align-items: center;
+                        gap: 4px;
+
+                        color: rgba(122, 129, 127, 0.40);
+                        font-family: variables.$Manrope;
+                        font-size: 16px;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: 140%;
+                        letter-spacing: -0.32px;
+                    }
+
+                }
+            }
+
+            & .image {
+                max-width: 638px;
+                width: 100%;
+                height: clamp(18.5rem, 14.245rem + 18.91vw, 36.938rem);
+
+                border-radius: 20px;
+
+                overflow: hidden;
+
+                & img {
+                    width: 100%;
+                    height: 100%;
+
+                    display: block;
+
+                    object-fit: cover;
+                }
+            }
+        }
+    }
+}
+

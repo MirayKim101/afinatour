@@ -1,0 +1,10 @@
+import './vendor';
+import './Sliders/sliders';
+import './Fancybox/fancybox';
+import './Header/header';
+import './Services/services.js';
+import './about/about';
+import './special/special';
+import './Menu/menu';
+import './Product/product';
+import './UI/ui';

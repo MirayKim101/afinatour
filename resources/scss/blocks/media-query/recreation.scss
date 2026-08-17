@@ -1,0 +1,140 @@
+@use '/resources/scss/common/variables';
+
+@media(max-width: 1400px) {
+    .recreation__list {
+        & .content__list {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+}
+
+@media(max-width: 992px) {
+    .recreation {
+        &__content {
+            &-heading {
+                & .heading__wrapper {
+                    flex-direction: column;
+                    align-items: start;
+                    gap: 20px;
+
+                }
+            }
+        }
+    }
+
+    .recreation__list {
+        & .content__list {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .recreation__show {
+        & .content {
+            &__info {
+                gap: 20px;
+            }
+        }
+    }
+}
+
+@media(max-width: 767px) {
+    .recreation__show {
+        & .content {
+            &__info {
+                flex-direction: column;
+                gap: 24px;
+
+                & .text {
+                    max-width: 100%;
+                }
+
+                & .image {
+                    max-width: 100%;
+                }
+            }
+        }
+    }
+}
+
+@media(max-width: 576px) {
+    .recreation {
+        &__content {
+            border: none;
+
+            &-heading {
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+
+        & .recreation__slider {
+            padding-left: 0;
+            padding-right: 0;
+        }
+    }
+
+    .recreation__item {
+        &:hover .recreation__item-info {
+            gap: 0;
+
+            & .body {
+                grid-template-rows: 0fr;
+                opacity: 1;
+                transform: translateY(16px);
+            }
+
+            & .inner {
+                gap: 0;
+            }
+        }
+
+        &:hover .recreation__item-icon {
+            transform: none;
+        }
+    }
+
+    .recreation__list {
+        & .content {
+            padding-left: 0;
+            padding-right: 0;
+
+            border: none;
+        }
+    }
+
+    .recreation__show {
+        border: none;
+
+        & .content {
+            border: none;
+
+            padding-left: 0;
+            padding-right: 0;
+
+            &__info {
+                & .text {
+                    & .description {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 12px;
+
+                        & .caption {
+                            max-height: 330px;
+                            overflow: hidden;
+                            transition: max-height variables.$time ease;
+
+                            &.active {
+                                max-height: 2000px;
+                            }
+                        }
+
+                        & .more {
+                            display: flex;
+                        }
+                    }
+                }
+            }
+
+        }
+    }
+}

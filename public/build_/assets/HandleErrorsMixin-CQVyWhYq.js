@@ -1,0 +1,1 @@
+import{cC as s}from"./directives-DY7v40Kq.js";const o={data(){return{errors:[]}},methods:{handleErrors(r){r.response.status===422?(this.errors=r.response.data.errors,s.error("Ошибка валидации, пожалйста исправьте неверные данные")):r.response.status===500?s.error("Произошла внутренняя ошибка сервера"):s.error("Во время запроса произошла неизвестная ошибка")}}};export{o as H};
